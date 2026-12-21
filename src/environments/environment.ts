@@ -1,5 +1,5 @@
 // Environnement de production
 export const environment = {
   production: true,
-  apiUrl: 'https://poufiret.tenelo.cloud/api/v1',
+  apiUrl: 'https://app.tchilminservices.com/api/v1',
 };
