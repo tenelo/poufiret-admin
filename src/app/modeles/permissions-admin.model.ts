@@ -119,7 +119,7 @@ export const LIBELLES_CAPACITE: Record<NomCapacite, string> = {
   gerer_admins: 'Gérer les administrateurs',
   gerer_geographie: 'Gérer la géographie',
   gerer_formules_pub: 'Gérer les formules et paramètres pub',
-  gerer_pubs_poufiret: 'Gérer les pubs Poufiret et le parcours « Découvrir Poufiret »',
+  gerer_pubs_poufiret: 'Gérer les pubs TCHILMIN et le parcours « Découvrir TCHILMIN »',
   gerer_commandes: 'Gérer le centre des commandes',
   gerer_restaurants: 'Gérer les établissements',
   modifier_identifiant_partenaire: "Modifier le numéro de connexion d'un partenaire",

@@ -116,7 +116,7 @@ export const GROUPES_CAPACITES: GroupeCapacites[] = [
       { nom: 'gerer_formules_pub', libelle: 'Gérer les formules et paramètres pub', privilegiee: true },
       {
         nom: 'gerer_pubs_poufiret',
-        libelle: 'Gérer les pubs Poufiret et le parcours « Découvrir Poufiret »',
+        libelle: 'Gérer les pubs TCHILMIN et le parcours « Découvrir TCHILMIN »',
         privilegiee: true,
       },
     ],

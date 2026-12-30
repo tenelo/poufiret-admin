@@ -1,7 +1,7 @@
 {
-  "name": "Admin Poufiret",
-  "short_name": "Admin Poufiret",
-  "description": "Plateforme d'administration et espace partenaire Poufiret",
+  "name": "Admin TCHILMIN",
+  "short_name": "Admin TCHILMIN",
+  "description": "Plateforme d'administration et espace partenaire TCHILMIN",
   "lang": "fr",
   "display": "standalone",
   "scope": "./",

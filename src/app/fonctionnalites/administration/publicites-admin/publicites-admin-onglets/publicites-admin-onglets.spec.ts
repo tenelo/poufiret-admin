@@ -9,7 +9,7 @@ import { PermissionsService } from '../../../../noyau/permissions/permissions.se
 import { PublicitesAdminService } from '../publicites-admin.service';
 
 /** Visibilité du nouvel onglet « Pubs Poufiret » (capacité gerer_pubs_poufiret ou super-admin). */
-describe('PublicitesAdminOnglets — onglet Pubs Poufiret', () => {
+describe('PublicitesAdminOnglets — onglet Pubs TCHILMIN', () => {
   async function creer(capacites: Record<string, boolean>, isSuperuser = false): Promise<ComponentFixture<PublicitesAdminOnglets>> {
     await TestBed.configureTestingModule({
       imports: [PublicitesAdminOnglets],
@@ -43,15 +43,15 @@ describe('PublicitesAdminOnglets — onglet Pubs Poufiret', () => {
 
   it('masque l’onglet sans la capacité', async () => {
     const fixture = await creer({});
-    expect(boutons(fixture)).not.toContain('Pubs Poufiret');
+    expect(boutons(fixture)).not.toContain('Pubs TCHILMIN');
   });
 
   it('affiche l’onglet avec gerer_pubs_poufiret, et bascule le contenu au clic', async () => {
     const fixture = await creer({ gerer_pubs_poufiret: true });
-    expect(boutons(fixture)).toContain('Pubs Poufiret');
+    expect(boutons(fixture)).toContain('Pubs TCHILMIN');
 
     const bouton = Array.from(fixture.nativeElement.querySelectorAll('.onglet') as NodeListOf<HTMLButtonElement>).find(
-      (b) => b.textContent!.trim() === 'Pubs Poufiret',
+      (b) => b.textContent!.trim() === 'Pubs TCHILMIN',
     )!;
     bouton.click();
     fixture.detectChanges();
@@ -60,6 +60,6 @@ describe('PublicitesAdminOnglets — onglet Pubs Poufiret', () => {
 
   it('affiche l’onglet pour un super-admin même sans la capacité explicite', async () => {
     const fixture = await creer({}, true);
-    expect(boutons(fixture)).toContain('Pubs Poufiret');
+    expect(boutons(fixture)).toContain('Pubs TCHILMIN');
   });
 });
