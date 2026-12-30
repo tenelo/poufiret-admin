@@ -1,0 +1,28 @@
+@if (visible()) {
+  <nav class="pagination" aria-label="Pagination">
+    <span class="resume">{{ debut() }}–{{ fin() }} sur {{ pages().total() }}</span>
+
+    <label class="taille">
+      Par page
+      <select (change)="choisirTaille($any($event.target).value)">
+        @for (taille of tailles; track taille) {
+          <option [value]="taille" [selected]="taille === pages().taille()">{{ taille }}</option>
+        }
+      </select>
+    </label>
+
+    <span class="boutons">
+      <button type="button" [disabled]="pages().page() === 1" (click)="pages().allerA(pages().page() - 1)">
+        ← Précédent
+      </button>
+      <span class="courante">Page {{ pages().page() }} / {{ pages().nombrePages() }}</span>
+      <button
+        type="button"
+        [disabled]="pages().page() === pages().nombrePages()"
+        (click)="pages().allerA(pages().page() + 1)"
+      >
+        Suivant →
+      </button>
+    </span>
+  </nav>
+}

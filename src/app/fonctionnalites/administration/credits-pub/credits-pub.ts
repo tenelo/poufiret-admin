@@ -11,6 +11,7 @@ import {
   PartenaireCredits,
   PartenaireRecherche,
 } from '../../../modeles/credit-pub.model';
+import { PaginationListe, creerPagination } from '../../../partage/pagination/pagination';
 
 const LONGUEUR_MIN_RECHERCHE = 2;
 
@@ -21,7 +22,7 @@ const LONGUEUR_MIN_RECHERCHE = 2;
  */
 @Component({
   selector: 'app-credits-pub',
-  imports: [],
+  imports: [PaginationListe],
   templateUrl: './credits-pub.html',
   styleUrl: './credits-pub.scss',
 })
@@ -45,6 +46,7 @@ export class CreditsPub implements OnInit {
   readonly chargementCredits = signal(false);
   readonly erreurCredits = signal<string | null>(null);
   readonly credits = signal<CreditPub[]>([]);
+  readonly pages = creerPagination(this.credits);
 
   // ---- Formules disponibles pour l'octroi ----
   readonly formules = signal<FormulePub[]>([]);

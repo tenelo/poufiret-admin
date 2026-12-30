@@ -49,7 +49,7 @@
         </div>
       } @else {
         <div class="liste-courses">
-          @for (course of courses(); track course.id) {
+          @for (course of pagesCourses.elements(); track course.id) {
             <div class="carte-course" [class.carte-a-assigner]="estCourseAAssigner(course)">
               <div class="entete-course">
                 <span class="numero-course">{{ course.numero }}</span>
@@ -93,6 +93,7 @@
             </div>
           }
         </div>
+        <app-pagination [pages]="pagesCourses" />
       }
     </section>
 
@@ -127,7 +128,7 @@
         </div>
       } @else {
         <div class="liste-livreurs">
-          @for (livreur of livreursAffiches(); track livreur.id) {
+          @for (livreur of pagesLivreurs.elements(); track livreur.id) {
             <div class="carte-livreur" [class.carte-en-ligne]="livreur.statut === 'en_ligne'">
               <div class="entete-livreur">
                 <span class="nom-livreur">{{ iconeVehicule(livreur.type_vehicule) }} {{ livreur.nom }}</span>
@@ -147,6 +148,7 @@
             </div>
           }
         </div>
+        <app-pagination [pages]="pagesLivreurs" />
       }
     </section>
   </div>

@@ -11,6 +11,7 @@ import { ArticleDetail, ArticleListe, RequeteArticle } from '../../../modeles/ar
 import { ProfilPartenaire } from '../../../modeles/profil-partenaire.model';
 import { MaCategorie } from '../../../modeles/ma-categorie.model';
 import { CategorieCatalogueAplatie } from '../../../modeles/categorie-catalogue.model';
+import { PaginationListe, creerPagination } from '../../../partage/pagination/pagination';
 
 // Identifiant fictif de l'onglet regroupant les articles sans catégorie du
 // partenaire correspondante (robustesse : ne jamais coïncider avec un id réel).
@@ -31,7 +32,7 @@ interface OngletProduits {
  */
 @Component({
   selector: 'app-mes-produits',
-  imports: [FormulaireArticle, GestionImages],
+  imports: [FormulaireArticle, GestionImages, PaginationListe],
   templateUrl: './mes-produits.html',
   styleUrl: './mes-produits.scss',
 })
@@ -98,6 +99,8 @@ export class MesProduits implements OnInit {
   readonly ongletActif = computed(
     () => this.onglets().find((o) => o.id === this.ongletActifId()) ?? this.onglets()[0] ?? null,
   );
+  readonly articlesOnglet = computed<ArticleListe[]>(() => this.ongletActif()?.articles ?? []);
+  readonly pages = creerPagination(this.articlesOnglet);
 
   /** Catégories du partenaire, au format attendu par le sélecteur du formulaire (pas d'arbre : une seule profondeur). */
   readonly categoriesFormulaire = computed<CategorieCatalogueAplatie[]>(() =>
@@ -179,6 +182,7 @@ export class MesProduits implements OnInit {
 
   changerOnglet(id: number): void {
     this.ongletActifId.set(id);
+    this.pages.allerA(1);
   }
 
   ouvrirCreation(): void {

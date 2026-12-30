@@ -10,6 +10,7 @@ import {
   RechercheSansResultat,
   ResultatTestRecherche,
 } from '../../../../modeles/parametres-recherche.model';
+import { PaginationListe, creerPagination } from '../../../../partage/pagination/pagination';
 
 const DUREE_MESSAGE_MS = 4000;
 
@@ -31,7 +32,7 @@ interface GroupeMotsCles {
  */
 @Component({
   selector: 'app-onglet-recherche-parametres',
-  imports: [NgTemplateOutlet, DatePipe],
+  imports: [NgTemplateOutlet, DatePipe, PaginationListe],
   templateUrl: './onglet-recherche-parametres.html',
   styleUrl: './onglet-recherche-parametres.scss',
 })
@@ -44,6 +45,7 @@ export class OngletRechercheParametres implements OnInit {
   // ---- Bloc "Recherches sans résultat" ----
 
   readonly recherches = signal<RechercheSansResultat[]>([]);
+  readonly pages = creerPagination(this.recherches);
   readonly compteurs = signal<CompteursRechercheSansResultat | null>(null);
   readonly chargementRecherches = signal(true);
   readonly erreurRecherches = signal<string | null>(null);

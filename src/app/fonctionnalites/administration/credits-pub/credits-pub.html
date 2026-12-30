@@ -83,7 +83,7 @@
           <p class="erreur-generale">{{ erreurRetrait() }}</p>
         }
         <div class="liste-credits">
-          @for (credit of credits(); track credit.id) {
+          @for (credit of pages.elements(); track credit.id) {
             <div class="carte-credit" [class.carte-credit-consomme]="credit.statut === 'consomme'">
               <div class="entete-credit">
                 <span class="formule-nom">{{ credit.formule_nom }}</span>
@@ -119,6 +119,7 @@
             </div>
           }
         </div>
+        <app-pagination [pages]="pages" />
       }
     </section>
 

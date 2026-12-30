@@ -14,6 +14,7 @@ import {
   nomAfficheCompteEquipe,
 } from '../../modeles/compte-equipe-livraison.model';
 import { iconeVehicule } from '../../modeles/livreur-bureau.model';
+import { PaginationListe, creerPagination } from '../../../../partage/pagination/pagination';
 
 // Réponse de création commune aux 3 types (chacune a des champs en plus,
 // structurellement compatibles avec ce sous-ensemble).
@@ -42,7 +43,7 @@ interface SuccesCreation {
  */
 @Component({
   selector: 'app-gestion-comptes-coordonnateur',
-  imports: [DialogCreationCompte],
+  imports: [DialogCreationCompte, PaginationListe],
   templateUrl: './gestion-comptes-coordonnateur.html',
   styleUrl: './gestion-comptes-coordonnateur.scss',
 })
@@ -65,14 +66,17 @@ export class GestionComptesCoordonnateur implements OnInit {
   readonly messageSucces = signal<string | null>(null);
 
   readonly superviseurs = signal<SuperviseurCompte[]>([]);
+  readonly pagesSuperviseurs = creerPagination(this.superviseurs);
   readonly chargementSuperviseurs = signal(false);
   readonly erreurSuperviseurs = signal<string | null>(null);
 
   readonly gestionnaires = signal<GestionnaireCompte[]>([]);
+  readonly pagesGestionnaires = creerPagination(this.gestionnaires);
   readonly chargementGestionnaires = signal(false);
   readonly erreurGestionnaires = signal<string | null>(null);
 
   readonly livreurs = signal<LivreurCompte[]>([]);
+  readonly pagesLivreurs = creerPagination(this.livreurs);
   readonly chargementLivreurs = signal(false);
   readonly erreurLivreurs = signal<string | null>(null);
 

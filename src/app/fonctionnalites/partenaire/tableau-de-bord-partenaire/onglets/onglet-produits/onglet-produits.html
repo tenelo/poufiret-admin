@@ -25,7 +25,7 @@
       </tr>
     </thead>
     <tbody>
-      @for (ligne of lignesTriees(); track ligne.id) {
+      @for (ligne of pages.elements(); track ligne.id) {
         <tr>
           <td class="nom">{{ ligne.nom }}</td>
           <td>{{ ligne.vuesTotal }}</td>
@@ -44,3 +44,4 @@
     </tbody>
   </table>
 </div>
+<app-pagination [pages]="pages" />

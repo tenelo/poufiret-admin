@@ -27,7 +27,7 @@
     </div>
   } @else {
     <div class="liste-admins">
-      @for (admin of admins(); track admin.id) {
+      @for (admin of pages.elements(); track admin.id) {
         <div class="carte-admin">
           <div class="entete-admin">
             <div class="identite-admin">
@@ -54,6 +54,7 @@
         </div>
       }
     </div>
+    <app-pagination [pages]="pages" />
   }
 </section>
 

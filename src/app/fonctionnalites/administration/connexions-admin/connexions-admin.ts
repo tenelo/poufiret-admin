@@ -5,6 +5,7 @@ import { Subject, debounceTime } from 'rxjs';
 import { ConnexionsAdminService } from './connexions-admin.service';
 import { extraireMessageErreur } from '../tableau-de-bord-admin/extraire-message-erreur';
 import { ConnexionAdmin, FiltresConnexionsAdmin } from '../../../modeles/connexion-admin.model';
+import { PaginationListe, creerPagination } from '../../../partage/pagination/pagination';
 
 // Délai de silence avant de relancer le chargement (recherche + filtre jours, filtrage backend).
 const DEBOUNCE_MS = 350;
@@ -20,7 +21,7 @@ const DEBOUNCE_MS = 350;
  */
 @Component({
   selector: 'app-connexions-admin',
-  imports: [],
+  imports: [PaginationListe],
   templateUrl: './connexions-admin.html',
   styleUrl: './connexions-admin.scss',
 })
@@ -47,6 +48,7 @@ export class ConnexionsAdmin implements OnInit {
       (a, b) => new Date(b.date_connexion).getTime() - new Date(a.date_connexion).getTime(),
     ),
   );
+  readonly pages = creerPagination(this.connexionsTriees);
 
   ngOnInit(): void {
     this.charger();

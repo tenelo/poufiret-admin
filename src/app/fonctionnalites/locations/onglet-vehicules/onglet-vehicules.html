@@ -38,7 +38,7 @@
     </div>
   } @else {
     <div class="grille-logements">
-      @for (vehicule of biens(); track vehicule.id) {
+      @for (vehicule of pages.elements(); track vehicule.id) {
         <div class="carte-logement">
           <button type="button" class="zone-cliquable" (click)="ouvrirEdition(vehicule)">
             @if (imagePrincipale(vehicule); as image) {
@@ -111,6 +111,7 @@
         </div>
       }
     </div>
+    <app-pagination [pages]="pages" />
   }
 </div>
 

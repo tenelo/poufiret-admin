@@ -14,6 +14,7 @@ import {
 import { StatsConnexion } from '../../../modeles/stats-connexion.model';
 import { OuverturesPeriodeAdmin } from '../../../modeles/tableau-bord-admin.model';
 import { DureeParUtilisateur, DureeSessions } from '../../../modeles/duree-sessions.model';
+import { PaginationListe, creerPagination } from '../../../partage/pagination/pagination';
 
 interface CartePeriode {
   libelle: string;
@@ -30,7 +31,7 @@ type ColonneTriDurees = 'duree_totale_secondes' | 'nb_sessions';
  */
 @Component({
   selector: 'app-stats-connexion',
-  imports: [Graphique],
+  imports: [Graphique, PaginationListe],
   templateUrl: './stats-connexion.html',
   styleUrl: './stats-connexion.scss',
 })
@@ -73,6 +74,7 @@ export class StatsConnexionComponent implements OnInit {
     const sens = this.triDirectionDurees() === 'asc' ? 1 : -1;
     return liste.sort((a, b) => (a[colonne] - b[colonne]) * sens);
   });
+  readonly pages = creerPagination(this.parUtilisateurTrie);
 
   readonly optionsCourbeDurees: ChartConfiguration['options'] = {
     plugins: { legend: { display: false } },

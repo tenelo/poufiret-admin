@@ -5,6 +5,7 @@ import { OPTIONS_VENDU, estAVendre, formaterFrancs } from '../formater-location'
 import { extraireMessageErreur } from '../../administration/tableau-de-bord-admin/extraire-message-erreur';
 import { OptionLocationMeta, ReponseLocationMeta } from '../../../modeles/location-meta.model';
 import { BienLocation, OPTIONS_DISPONIBILITE_BIEN } from '../../../modeles/bien-location.model';
+import { creerPagination } from '../../../partage/pagination/pagination';
 
 /**
  * Socle des onglets « Véhicules » et « Hébergements » : chargement filtré par disponibilité,
@@ -25,6 +26,7 @@ export abstract class OngletBiensBase<T extends BienLocation> implements OnInit 
   readonly chargementEnCours = signal(true);
   readonly erreurChargement = signal<string | null>(null);
   readonly biens = signal<T[]>([]);
+  readonly pages = creerPagination(this.biens);
   readonly meta = signal<ReponseLocationMeta | null>(null);
 
   readonly filtreDisponibilite = signal('');

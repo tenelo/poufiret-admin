@@ -48,7 +48,7 @@
     </div>
   } @else if (comptes().length > 0) {
     <div class="liste-comptes">
-      @for (compte of comptes(); track compte.id) {
+      @for (compte of pages.elements(); track compte.id) {
         <div class="carte-compte">
           <div class="entete-compte">
             <div class="identite-compte">
@@ -84,6 +84,7 @@
         </div>
       }
     </div>
+    <app-pagination [pages]="pages" />
   }
 </section>
 

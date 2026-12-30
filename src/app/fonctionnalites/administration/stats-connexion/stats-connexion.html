@@ -206,7 +206,7 @@
                 </tr>
               </thead>
               <tbody>
-                @for (ligne of parUtilisateurTrie(); track ligne.utilisateur_id) {
+                @for (ligne of pages.elements(); track ligne.utilisateur_id) {
                   <tr>
                     <td>{{ ligne.telephone }}</td>
                     <td>{{ ligne.nom || '—' }}</td>
@@ -217,6 +217,7 @@
                 }
               </tbody>
             </table>
+            <app-pagination [pages]="pages" />
           </div>
         }
       }

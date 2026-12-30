@@ -21,7 +21,7 @@
   </div>
 } @else {
   <div class="grille-publicites">
-    @for (pub of publicites(); track pub.id) {
+    @for (pub of pages.elements(); track pub.id) {
       <div class="carte-publicite">
         <div class="entete-carte">
           <span class="titre">{{ pub.titre }}</span>
@@ -48,6 +48,7 @@
       </div>
     }
   </div>
+  <app-pagination [pages]="pages" />
 }
 
 @if (publiciteASupprimer(); as publicite) {

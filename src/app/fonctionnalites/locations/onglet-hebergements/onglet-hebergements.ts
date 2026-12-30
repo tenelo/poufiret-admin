@@ -4,6 +4,7 @@ import { RessourceBien } from '../location.service';
 import { OngletBiensBase } from '../partage-biens/onglet-biens-base';
 import { DialogHebergement } from './dialog-hebergement/dialog-hebergement';
 import { Hebergement } from '../../../modeles/hebergement.model';
+import { PaginationListe } from '../../../partage/pagination/pagination';
 
 /**
  * Hébergements d'un hôtelier (chambres, suites…) : cartes, changement rapide de disponibilité,
@@ -12,7 +13,7 @@ import { Hebergement } from '../../../modeles/hebergement.model';
  */
 @Component({
   selector: 'app-onglet-hebergements',
-  imports: [DialogHebergement],
+  imports: [DialogHebergement, PaginationListe],
   templateUrl: './onglet-hebergements.html',
   styleUrl: '../onglet-logements/onglet-logements.scss',
 })

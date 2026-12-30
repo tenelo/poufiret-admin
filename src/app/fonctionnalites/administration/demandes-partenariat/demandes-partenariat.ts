@@ -4,6 +4,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { DemandesPartenariatService } from './demandes-partenariat.service';
 import { extraireMessageErreur } from '../tableau-de-bord-admin/extraire-message-erreur';
 import { DemandePartenariat } from '../../../modeles/demande-partenariat.model';
+import { PaginationListe, creerPagination } from '../../../partage/pagination/pagination';
 
 // Une demande non traitée depuis ce délai est mise en avant visuellement.
 const SEUIL_ANCIENNETE_JOURS = 7;
@@ -14,7 +15,7 @@ const SEUIL_ANCIENNETE_JOURS = 7;
  */
 @Component({
   selector: 'app-demandes-partenariat',
-  imports: [],
+  imports: [PaginationListe],
   templateUrl: './demandes-partenariat.html',
   styleUrl: './demandes-partenariat.scss',
 })
@@ -24,6 +25,7 @@ export class DemandesPartenariat implements OnInit {
   readonly chargementEnCours = signal(true);
   readonly erreurChargement = signal<string | null>(null);
   readonly demandes = signal<DemandePartenariat[]>([]);
+  readonly pages = creerPagination(this.demandes);
 
   readonly total = computed(() => this.demandes().length);
 

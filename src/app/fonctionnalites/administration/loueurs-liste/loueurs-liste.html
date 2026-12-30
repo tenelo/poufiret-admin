@@ -79,7 +79,7 @@
     </p>
   } @else {
     <div class="grille-loueurs">
-      @for (loueur of loueursFiltres(); track loueur.id) {
+      @for (loueur of pages.elements(); track loueur.id) {
         <div class="carte-loueur" [class.carte-inactive]="!loueur.est_visible || loueur.est_supprime">
           <button type="button" class="zone-cliquable" (click)="ouvrir(loueur)">
             <div class="entete-carte">
@@ -161,5 +161,6 @@
         </div>
       }
     </div>
+    <app-pagination [pages]="pages" />
   }
 </section>

@@ -51,7 +51,7 @@
       <p class="indice">Aucune recherche pour ce filtre.</p>
     } @else {
       <div class="liste-recherches">
-        @for (recherche of recherches(); track recherche.id) {
+        @for (recherche of pages.elements(); track recherche.id) {
           <div class="ligne-recherche">
             <div class="infos-recherche">
               <span class="terme">{{ recherche.terme }}</span>
@@ -87,6 +87,7 @@
           </div>
         }
       </div>
+      <app-pagination [pages]="pages" />
     }
   </section>
 

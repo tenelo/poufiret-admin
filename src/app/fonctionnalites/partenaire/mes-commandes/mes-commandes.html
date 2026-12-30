@@ -163,7 +163,7 @@
         </div>
       } @else {
         <div class="grille-commandes">
-          @for (commande of commandesHistorique(); track commande.id) {
+          @for (commande of pagesHistorique.elements(); track commande.id) {
             <button type="button" class="carte-commande" (click)="ouvrirDetail(commande.id)">
               <div class="ligne-haut">
                 <span class="numero">{{ commande.numero }}</span>
@@ -181,6 +181,7 @@
             </button>
           }
         </div>
+        <app-pagination [pages]="pagesHistorique" />
       }
     }
   } @else {

@@ -5,6 +5,7 @@ import { OngletBiensBase } from '../partage-biens/onglet-biens-base';
 import { ConfirmationVente } from '../partage-biens/confirmation-vente';
 import { DialogVehicule } from './dialog-vehicule/dialog-vehicule';
 import { Vehicule } from '../../../modeles/vehicule.model';
+import { PaginationListe } from '../../../partage/pagination/pagination';
 
 /**
  * Véhicules du loueur (loueur_voiture) : cartes, changement rapide de disponibilité, interrupteur
@@ -14,7 +15,7 @@ import { Vehicule } from '../../../modeles/vehicule.model';
  */
 @Component({
   selector: 'app-onglet-vehicules',
-  imports: [DialogVehicule, ConfirmationVente],
+  imports: [DialogVehicule, ConfirmationVente, PaginationListe],
   templateUrl: './onglet-vehicules.html',
   styleUrl: '../onglet-logements/onglet-logements.scss',
 })

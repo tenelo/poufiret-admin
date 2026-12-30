@@ -7,6 +7,7 @@ import { extraireMessageErreur } from '../../administration/tableau-de-bord-admi
 import { OPTIONS_VENDU, estAVendre } from '../formater-location';
 import { ReponseLocationMeta } from '../../../modeles/location-meta.model';
 import { Logement } from '../../../modeles/logement.model';
+import { PaginationListe, creerPagination } from '../../../partage/pagination/pagination';
 
 /**
  * Logements du loueur : cartes (photo, nom, type, localisation, loyer, caractéristiques, badge de
@@ -15,7 +16,7 @@ import { Logement } from '../../../modeles/logement.model';
  */
 @Component({
   selector: 'app-onglet-logements',
-  imports: [DialogLogement, ConfirmationVente],
+  imports: [DialogLogement, ConfirmationVente, PaginationListe],
   templateUrl: './onglet-logements.html',
   styleUrl: './onglet-logements.scss',
 })
@@ -27,6 +28,7 @@ export class OngletLogements implements OnInit {
   readonly chargementEnCours = signal(true);
   readonly erreurChargement = signal<string | null>(null);
   readonly logements = signal<Logement[]>([]);
+  readonly pages = creerPagination(this.logements);
   readonly meta = signal<ReponseLocationMeta | null>(null);
 
   readonly filtreDisponibilite = signal('');

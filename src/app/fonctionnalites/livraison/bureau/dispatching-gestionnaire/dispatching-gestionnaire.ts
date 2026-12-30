@@ -20,6 +20,7 @@ import {
   estCourseAssignable,
 } from '../../modeles/course-livraison.model';
 import { LivreurBureau, OPTIONS_STATUT_LIVREUR, StatutLivreur, iconeVehicule } from '../../modeles/livreur-bureau.model';
+import { PaginationListe, creerPagination } from '../../../../partage/pagination/pagination';
 
 const INTERVALLE_RAFRAICHISSEMENT_MS = 30000;
 
@@ -33,7 +34,7 @@ const INTERVALLE_RAFRAICHISSEMENT_MS = 30000;
  */
 @Component({
   selector: 'app-dispatching-gestionnaire',
-  imports: [DialogAssignation, DialogCreationCourse],
+  imports: [DialogAssignation, DialogCreationCourse, PaginationListe],
   templateUrl: './dispatching-gestionnaire.html',
   styleUrl: './dispatching-gestionnaire.scss',
 })
@@ -73,6 +74,7 @@ export class DispatchingGestionnaire implements OnInit {
   readonly coursesChargement = signal(true);
   readonly coursesErreur = signal<string | null>(null);
   readonly courses = signal<CourseLivraison[]>([]);
+  readonly pagesCourses = creerPagination(this.courses);
 
   // ---- Livreurs (roster complet, filtre affiché côté client) ----
   readonly filtreStatutLivreur = signal<StatutLivreur | ''>('');
@@ -88,6 +90,7 @@ export class DispatchingGestionnaire implements OnInit {
       return a.statut === 'en_ligne' ? -1 : 1;
     });
   });
+  readonly pagesLivreurs = creerPagination(this.livreursAffiches);
 
   // ---- Dialog d'assignation ----
   readonly courseAAssigner = signal<CourseLivraison | null>(null);

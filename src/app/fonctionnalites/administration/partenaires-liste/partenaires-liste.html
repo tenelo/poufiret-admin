@@ -109,7 +109,7 @@
           </tr>
         </thead>
         <tbody>
-          @for (partenaire of partenaires(); track partenaire.id) {
+          @for (partenaire of pages.elements(); track partenaire.id) {
             <tr
               class="ligne-partenaire"
               [class.ligne-ouverte]="partenaireOuvertId() === partenaire.id"
@@ -295,6 +295,7 @@
         </tbody>
       </table>
     </div>
+    <app-pagination [pages]="pages" />
   }
 </section>
 

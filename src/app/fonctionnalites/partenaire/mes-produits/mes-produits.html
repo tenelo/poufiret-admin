@@ -68,7 +68,7 @@
         </div>
       } @else {
         <div class="grille-produits">
-          @for (article of onglet.articles; track article.id) {
+          @for (article of pages.elements(); track article.id) {
             <div class="carte-produit">
               <div class="zone-image">
                 @if (article.image_principale) {
@@ -112,6 +112,7 @@
             </div>
           }
         </div>
+        <app-pagination [pages]="pages" />
       }
     }
   }

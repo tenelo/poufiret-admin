@@ -48,7 +48,7 @@
           <p class="etat-vide">Aucun superviseur dans cette ville.</p>
         } @else {
           <div class="liste-comptes">
-            @for (superviseur of superviseurs(); track superviseur.id) {
+            @for (superviseur of pagesSuperviseurs.elements(); track superviseur.id) {
               <div class="carte-compte">
                 <div class="identite-compte">
                   <span class="nom-compte">{{ nomAfficheCompteEquipe(superviseur) }}</span>
@@ -67,6 +67,7 @@
               </div>
             }
           </div>
+          <app-pagination [pages]="pagesSuperviseurs" />
         }
       </section>
 
@@ -88,7 +89,7 @@
           <p class="etat-vide">Aucun gestionnaire dans cette ville.</p>
         } @else {
           <div class="liste-comptes">
-            @for (gestionnaire of gestionnaires(); track gestionnaire.id) {
+            @for (gestionnaire of pagesGestionnaires.elements(); track gestionnaire.id) {
               <div class="carte-compte">
                 <div class="identite-compte">
                   <span class="nom-compte">{{ nomAfficheCompteEquipe(gestionnaire) }}</span>
@@ -107,6 +108,7 @@
               </div>
             }
           </div>
+          <app-pagination [pages]="pagesGestionnaires" />
         }
       </section>
 
@@ -128,7 +130,7 @@
           <p class="etat-vide">Aucun livreur dans cette ville.</p>
         } @else {
           <div class="liste-comptes">
-            @for (livreur of livreurs(); track livreur.id) {
+            @for (livreur of pagesLivreurs.elements(); track livreur.id) {
               <div class="carte-compte">
                 <div class="identite-compte">
                   <span class="nom-compte">{{ iconeVehicule(livreur.type_vehicule) }} {{ livreur.nom }}</span>
@@ -150,6 +152,7 @@
               </div>
             }
           </div>
+          <app-pagination [pages]="pagesLivreurs" />
         }
       </section>
     </div>

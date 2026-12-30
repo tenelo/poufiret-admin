@@ -48,7 +48,7 @@
     </div>
   } @else {
     <div class="liste-lignes">
-      @for (ligne of lignes(); track ligne.partenaire_id) {
+      @for (ligne of pages.elements(); track ligne.partenaire_id) {
         <div class="carte-ligne">
           <div class="entete-ligne">
             <div class="identite-partenaire">
@@ -135,6 +135,7 @@
         </div>
       }
     </div>
+    <app-pagination [pages]="pages" />
   }
 </section>
 

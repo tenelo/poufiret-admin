@@ -14,6 +14,7 @@ import {
   OptionActionModeration,
   RoleCompte,
 } from '../../../modeles/compte-moderation.model';
+import { PaginationListe, creerPagination } from '../../../partage/pagination/pagination';
 
 const LONGUEUR_MIN_RECHERCHE = 2;
 
@@ -31,7 +32,7 @@ interface ActionEnAttente {
  */
 @Component({
   selector: 'app-moderation',
-  imports: [],
+  imports: [PaginationListe],
   templateUrl: './moderation.html',
   styleUrl: './moderation.scss',
 })
@@ -50,6 +51,7 @@ export class Moderation implements OnInit {
   readonly rechercheLancee = signal(false);
   readonly erreurRecherche = signal<string | null>(null);
   readonly comptes = signal<CompteModeration[]>([]);
+  readonly pages = creerPagination(this.comptes);
 
   readonly messageSucces = signal<string | null>(null);
   readonly actionEnCoursId = signal<number | null>(null);

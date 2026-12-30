@@ -6,6 +6,7 @@ import { PartenaireVisibiliteService } from '../partenaire-visibilite.service';
 import { extraireMessageErreur } from '../tableau-de-bord-admin/extraire-message-erreur';
 import { PermissionsService } from '../../../noyau/permissions/permissions.service';
 import { LoueurAdminListe } from '../../../modeles/logement.model';
+import { PaginationListe, creerPagination } from '../../../partage/pagination/pagination';
 
 /** Métier déduit de type_partenaire + type_etablissement, pour les pastilles du haut (?metier=). */
 export type MetierLoueur = 'hotels' | 'residences' | 'maisons' | 'voitures';
@@ -36,7 +37,7 @@ function metierDe(loueur: LoueurAdminListe): MetierLoueur {
  */
 @Component({
   selector: 'app-loueurs-liste',
-  imports: [],
+  imports: [PaginationListe],
   templateUrl: './loueurs-liste.html',
   styleUrl: './loueurs-liste.scss',
 })
@@ -117,6 +118,7 @@ export class LoueursListe implements OnInit {
     const metier = this.metierFiltre();
     return this.loueursAvantMetier().filter((l) => !metier || metierDe(l) === metier);
   });
+  readonly pages = creerPagination(this.loueursFiltres);
 
   ngOnInit(): void {
     const metierParam = this.route.snapshot.queryParamMap.get('metier');

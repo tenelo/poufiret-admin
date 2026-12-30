@@ -21,6 +21,7 @@ import {
   classeChipStatutPartenaireListe,
 } from '../../../modeles/partenaire-liste.model';
 import { EntreeHistoriqueTelephone } from '../../../modeles/changement-telephone-partenaire.model';
+import { PaginationListe, creerPagination } from '../../../partage/pagination/pagination';
 
 // Délai de silence avant de relancer la recherche (filtrage backend).
 const DEBOUNCE_RECHERCHE_MS = 350;
@@ -34,7 +35,7 @@ const DEBOUNCE_RECHERCHE_MS = 350;
  */
 @Component({
   selector: 'app-partenaires-liste',
-  imports: [PositionGps, DialogInfosPartenaire],
+  imports: [PositionGps, DialogInfosPartenaire, PaginationListe],
   templateUrl: './partenaires-liste.html',
   styleUrl: './partenaires-liste.scss',
 })
@@ -51,6 +52,7 @@ export class PartenairesListe implements OnInit {
   readonly chargementEnCours = signal(true);
   readonly erreurChargement = signal<string | null>(null);
   readonly partenaires = signal<PartenaireListe[]>([]);
+  readonly pages = creerPagination(this.partenaires);
   readonly total = signal(0);
 
   readonly departements = signal<Departement[]>([]);

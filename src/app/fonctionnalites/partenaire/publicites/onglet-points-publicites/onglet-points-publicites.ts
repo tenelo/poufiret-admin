@@ -9,6 +9,7 @@ import {
   estStatistiqueDetaillee,
   libelleStatutPublicite,
 } from '../../../../modeles/publicite.model';
+import { PaginationListe, creerPagination } from '../../../../partage/pagination/pagination';
 
 /**
  * Onglet "Points des Publicités" : statistiques des campagnes du partenaire
@@ -17,7 +18,7 @@ import {
  */
 @Component({
   selector: 'app-onglet-points-publicites',
-  imports: [StatsPublicite],
+  imports: [StatsPublicite, PaginationListe],
   templateUrl: './onglet-points-publicites.html',
   styleUrl: './onglet-points-publicites.scss',
 })
@@ -27,6 +28,7 @@ export class OngletPointsPublicites implements OnInit {
   readonly chargementEnCours = signal(true);
   readonly erreurChargement = signal<string | null>(null);
   readonly publicites = signal<StatistiquePublicite[]>([]);
+  readonly pages = creerPagination(this.publicites);
 
   readonly messageErreur = signal<string | null>(null);
   readonly messageSucces = signal<string | null>(null);

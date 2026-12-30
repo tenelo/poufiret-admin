@@ -5,6 +5,7 @@ import { Graphique } from '../../../../partage/graphique/graphique';
 import { formaterFcfa } from '../../formatage-livraison';
 import { couleursGraphique, formaterNombre } from '../palette-graphiques-livraison';
 import { ModeAffichageStats, StatsLivraisonDonnees } from '../../modeles/stats-livraison.model';
+import { PaginationListe, creerPagination } from '../../../../partage/pagination/pagination';
 
 type UniteCa = 'jour' | 'mois' | 'heure';
 
@@ -22,7 +23,7 @@ interface PointGraphique {
  */
 @Component({
   selector: 'app-stats-livraison',
-  imports: [Graphique],
+  imports: [Graphique, PaginationListe],
   templateUrl: './stats-livraison.html',
   styleUrl: './stats-livraison.scss',
 })
@@ -102,6 +103,7 @@ export class StatsLivraison {
   readonly statsParLivreurTriees = computed(() =>
     [...this.donnees().stats_par_livreur].sort((a, b) => b.ca_genere - a.ca_genere),
   );
+  readonly pages = creerPagination(this.statsParLivreurTriees);
 
   readonly dataBarresLivreurs = computed<ChartConfiguration['data']>(() => {
     const liste = this.statsParLivreurTriees();

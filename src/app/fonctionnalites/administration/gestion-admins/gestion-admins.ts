@@ -11,6 +11,7 @@ import {
   compterCapacitesActives,
 } from '../../../modeles/gestion-admins.model';
 import { NomCapacite } from '../../../modeles/permissions-admin.model';
+import { PaginationListe, creerPagination } from '../../../partage/pagination/pagination';
 
 /**
  * Écran "Gestion des admins" (super-admin ou capacité `gerer_admins`) :
@@ -18,7 +19,7 @@ import { NomCapacite } from '../../../modeles/permissions-admin.model';
  */
 @Component({
   selector: 'app-gestion-admins',
-  imports: [CreerAdmin, EditerCapacites],
+  imports: [CreerAdmin, EditerCapacites, PaginationListe],
   templateUrl: './gestion-admins.html',
   styleUrl: './gestion-admins.scss',
 })
@@ -30,6 +31,7 @@ export class GestionAdmins implements OnInit {
   readonly chargementEnCours = signal(true);
   readonly erreurChargement = signal<string | null>(null);
   readonly admins = signal<AdminGere[]>([]);
+  readonly pages = creerPagination(this.admins);
 
   readonly messageSucces = signal<string | null>(null);
   readonly messageErreur = signal<string | null>(null);

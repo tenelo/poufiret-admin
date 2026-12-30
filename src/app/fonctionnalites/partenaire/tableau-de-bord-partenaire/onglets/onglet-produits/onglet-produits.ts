@@ -4,13 +4,14 @@ import { ChartConfiguration } from 'chart.js';
 import { Graphique } from '../../../../../partage/graphique/graphique';
 import { LigneProduitStats, VueProduitsPartenaire } from '../../../../../modeles/tableau-de-bord-partenaire.model';
 import { COULEUR_PRINCIPALE, couleursGraphique } from '../../palette-graphiques';
+import { PaginationListe, creerPagination } from '../../../../../partage/pagination/pagination';
 
 type ColonneTri = 'nom' | 'vuesTotal' | 'vuesJour' | 'vuesSemaine' | 'vuesMois' | 'likes' | 'prix';
 
 /** Onglet "Produits" : table triable des vues par article + 2 graphiques. */
 @Component({
   selector: 'app-onglet-produits',
-  imports: [Graphique],
+  imports: [Graphique, PaginationListe],
   templateUrl: './onglet-produits.html',
   styleUrl: './onglet-produits.scss',
 })
@@ -33,6 +34,7 @@ export class OngletProduits {
       return sens * (a[colonne] - b[colonne]);
     });
   });
+  readonly pages = creerPagination(this.lignesTriees);
 
   readonly donneesTop10 = computed<ChartConfiguration['data']>(() => {
     const points = this.vue().top10ParVues;

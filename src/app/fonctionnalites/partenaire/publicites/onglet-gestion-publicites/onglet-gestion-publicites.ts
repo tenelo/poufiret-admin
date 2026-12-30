@@ -13,6 +13,7 @@ import {
   MaPublicite,
   PorteePublicite,
 } from '../../../../modeles/publicite.model';
+import { PaginationListe, creerPagination } from '../../../../partage/pagination/pagination';
 
 /**
  * Onglet "Gérer mes publicités" : liste des campagnes et soumission (brouillon
@@ -22,7 +23,7 @@ import {
  */
 @Component({
   selector: 'app-onglet-gestion-publicites',
-  imports: [DialogDetailPublicite, DialogReconduction],
+  imports: [DialogDetailPublicite, DialogReconduction, PaginationListe],
   templateUrl: './onglet-gestion-publicites.html',
   styleUrl: './onglet-gestion-publicites.scss',
 })
@@ -34,6 +35,7 @@ export class OngletGestionPublicites implements OnInit {
 
   readonly formules = signal<FormulePublicite[]>([]);
   readonly publicites = signal<MaPublicite[]>([]);
+  readonly pages = creerPagination(this.publicites);
   // Portée du forfait (null si indisponible : aucune option grisée à la reconduction).
   readonly porteeForfait = signal<PorteePublicite | null>(null);
 
@@ -168,7 +170,11 @@ export class OngletGestionPublicites implements OnInit {
   allerVersOriginal(publicite: MaPublicite): void {
     const id = publicite.reconduite_depuis_id;
     if (id) {
-      document.getElementById('pub-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // L'original peut être sur une autre page de la liste : on l'affiche avant de défiler.
+      this.pages.montrer((p) => p.id === id);
+      setTimeout(() =>
+        document.getElementById('pub-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
+      );
     }
   }
 

@@ -11,6 +11,7 @@ import { RestaurantAdminListe } from '../../../modeles/restaurant-admin-liste.mo
 import { GabaritsService, resoudreGabarit } from '../../restaurants/gabarits.service';
 import { Gabarit, LIBELLES_GABARIT } from '../../../modeles/gabarit.model';
 import { FAMILLES_ETABLISSEMENTS, FamilleEtablissement } from './familles-etablissements';
+import { PaginationListe, creerPagination } from '../../../partage/pagination/pagination';
 
 /**
  * Liste admin des établissements (capacité gerer_restaurants), servie sous deux routes :
@@ -25,7 +26,7 @@ import { FAMILLES_ETABLISSEMENTS, FamilleEtablissement } from './familles-etabli
  */
 @Component({
   selector: 'app-restaurants-liste',
-  imports: [],
+  imports: [PaginationListe],
   templateUrl: './restaurants-liste.html',
   styleUrl: './restaurants-liste.scss',
 })
@@ -98,6 +99,7 @@ export class RestaurantsListe implements OnInit {
       return r.nom.toLowerCase().includes(texte) || r.departement_nom?.toLowerCase().includes(texte);
     });
   });
+  readonly pages = creerPagination(this.restaurantsFiltres);
 
   ngOnInit(): void {
     this.charger();

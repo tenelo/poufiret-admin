@@ -21,6 +21,7 @@ import {
   ACTIONS_COMMANDE_A_CONFIRMER,
   motifRequis,
 } from '../../../modeles/commande.model';
+import { PaginationListe, creerPagination } from '../../../partage/pagination/pagination';
 
 const INTERVALLE_RAFRAICHISSEMENT_MS = 20000;
 const TAILLE_PAGE_TABLE = 25;
@@ -71,7 +72,7 @@ const CARTES_RECAP: { groupe: GroupeCarte; libelle: string }[] = [
  */
 @Component({
   selector: 'app-mes-commandes',
-  imports: [DetailCommande],
+  imports: [DetailCommande, PaginationListe],
   templateUrl: './mes-commandes.html',
   styleUrl: './mes-commandes.scss',
 })
@@ -132,6 +133,7 @@ export class MesCommandes implements OnInit {
       .filter((c) => ETATS_FINAUX.includes(c.statut))
       .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()),
   );
+  readonly pagesHistorique = creerPagination(this.commandesHistorique);
 
   readonly colonnes = computed(() => {
     const actives = this.commandesActives();

@@ -53,7 +53,10 @@ export class OngletGestionPublicitesService {
   /** GET /publicites/mes-publicites/ : campagnes du partenaire connecté. */
   listerMesPublicites(): Observable<MaPublicite[]> {
     return this.http
-      .get<ReponseListe<MaPublicite>>(`${this.configuration.apiUrl}/publicites/mes-publicites/`)
+      .get<ReponseListe<MaPublicite>>(`${this.configuration.apiUrl}/publicites/mes-publicites/`, {
+        // 20 par défaut côté serveur : sans cela, les campagnes suivantes n'apparaissaient jamais.
+        params: { page_size: 100 },
+      })
       .pipe(map(normaliserListe));
   }
 

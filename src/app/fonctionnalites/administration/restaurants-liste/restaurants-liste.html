@@ -63,7 +63,7 @@
     </p>
   } @else {
     <div class="grille-restaurants">
-      @for (restaurant of restaurantsFiltres(); track restaurant.id) {
+      @for (restaurant of pages.elements(); track restaurant.id) {
         <div class="carte-restaurant" [class.carte-inactive]="!restaurant.est_visible || restaurant.est_supprime">
           <button type="button" class="zone-cliquable" (click)="ouvrir(restaurant)">
             <div class="entete-carte">
@@ -143,5 +143,6 @@
         </div>
       }
     </div>
+    <app-pagination [pages]="pages" />
   }
 </section>

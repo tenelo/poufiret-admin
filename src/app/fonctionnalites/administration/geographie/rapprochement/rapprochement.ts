@@ -14,6 +14,7 @@ import {
   OptionRapprochementAvecScore,
   PropositionRapprochement,
 } from '../../../../modeles/rapprochement-partenaire.model';
+import { PaginationListe, creerPagination } from '../../../../partage/pagination/pagination';
 
 // Filtre affiché à l'écran ; "a_traiter" (défaut) n'est pas un statut backend : on
 // interroge le backend avec "tous" puis on filtre les lignes proposition/aucun côté client.
@@ -29,7 +30,7 @@ const DUREE_MESSAGE_MS = 4000;
  */
 @Component({
   selector: 'app-rapprochement',
-  imports: [DialogGeographie, RouterLink],
+  imports: [DialogGeographie, RouterLink, PaginationListe],
   templateUrl: './rapprochement.html',
   styleUrl: './rapprochement.scss',
 })
@@ -41,6 +42,7 @@ export class Rapprochement implements OnInit {
   readonly chargementEnCours = signal(true);
   readonly erreurChargement = signal<string | null>(null);
   readonly lignes = signal<LigneRapprochement[]>([]);
+  readonly pages = creerPagination(this.lignes);
   readonly compteurs = signal<CompteursRapprochement | null>(null);
 
   readonly filtre = signal<FiltreEcranRapprochement>('a_traiter');
