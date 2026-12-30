@@ -1,97 +1,103 @@
 .barre-laterale {
-  min-height: 100%;
-  padding: 0.75rem 0 1.5rem;
-  // Le fond bleu nuit est porté par la zone latérale (coquille) : ici on reste transparent.
+  // Couleurs du logo TCHILMIN SERVICES : bleu marine (porté par la coquille) et vert.
+  --menu-texte: #d5e0ec;
+  --menu-survol: rgba(255, 255, 255, 0.08);
+  --menu-actif: #1f7f12;
+
+  padding: 0.75rem 0.65rem 1.5rem;
   background: transparent;
-  color: #e5e7eb;
+  color: var(--menu-texte);
 
   ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
+  // Liens, groupes dépliants et entrées à venir : même gabarit.
   a,
+  .entete-groupe,
   .placeholder {
-    display: block;
-    padding: 0.65rem 1.25rem;
-    font-size: 1.02rem;
-  }
-
-  a {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    color: #e5e7eb;
+    gap: 0.7rem;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: none;
+    border-radius: 10px;
+    background: none;
+    color: var(--menu-texte);
+    font-family: inherit;
+    font-size: 0.92rem;
+    line-height: 1.25;
+    text-align: left;
     text-decoration: none;
-    border-left: 3px solid transparent;
+  }
+
+  a,
+  .entete-groupe {
+    cursor: pointer;
+    transition:
+      background 0.15s ease,
+      color 0.15s ease;
 
     &:hover {
-      background: rgba(147, 197, 253, 0.1);
+      background: var(--menu-survol);
+      color: #ffffff;
     }
 
-    &.actif {
-      background: rgba(147, 197, 253, 0.16);
-      border-left-color: #38bdf8;
-      font-weight: 600;
+    &:focus-visible {
+      outline: 2px solid #8fd67f;
+      outline-offset: -2px;
     }
   }
 
-  // Largeur fixe : les libellés restent alignés quelle que soit la largeur de l'emoji.
-  .icone {
-    flex: none;
-    width: 1.5rem;
-    font-size: 1.12rem;
-    text-align: center;
+  a.actif {
+    background: var(--menu-actif);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  // Parent d'une sous-entrée active (voir estGroupeActif) : la pastille verte reste sur la page.
+  .entete-groupe.actif {
+    color: #ffffff;
+    font-weight: 600;
   }
 
   .placeholder {
-    color: #9ca3af;
+    color: #8ba0b8;
     cursor: default;
 
     em {
       font-style: normal;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
   }
 
-  // Groupe dépliant (ex. "Audit", "Locations").
-  .entete-groupe {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    width: 100%;
-    padding: 0.75rem 1.25rem;
-    background: none;
-    border: none;
-    border-left: 3px solid transparent;
-    color: #e5e7eb;
-    font-size: 1.05rem;
-    font-family: inherit;
-    text-align: left;
-    cursor: pointer;
+  .icone,
+  .chevron {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 
-    &:hover {
-      background: rgba(147, 197, 253, 0.1);
-    }
-
-    // Parent d'une sous-entrée active (voir estGroupeActif) : même traitement visuel qu'un lien actif.
-    &.actif {
-      background: rgba(147, 197, 253, 0.16);
-      border-left-color: #38bdf8;
-      font-weight: 600;
-    }
-
-    .icone {
-      font-size: 1.25rem;
-    }
+  .icone {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
   }
 
   .chevron {
+    width: 16px;
+    height: 16px;
     margin-left: auto;
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: #9ca3af;
+    opacity: 0.7;
     transition: transform 0.15s ease;
   }
 
@@ -99,9 +105,20 @@
     transform: rotate(90deg);
   }
 
+  // Filet vertical aligné sous l'icône du groupe.
   .sous-menu {
+    margin: 2px 0 4px 1.35rem;
+    padding-left: 0.55rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+
     a {
-      padding-left: 3rem;
+      padding: 0.5rem 0.65rem;
+      font-size: 0.88rem;
+    }
+
+    .icone {
+      width: 17px;
+      height: 17px;
     }
   }
 }

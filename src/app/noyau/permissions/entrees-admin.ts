@@ -1,4 +1,5 @@
 import { NomCapacite, PermissionsAdmin } from '../../modeles/permissions-admin.model';
+import { IconeMenu } from './icones-menu';
 
 // Entrées de menu admin : chacune déclare la capacité qui la débloque.
 // Pour ajouter un écran admin, il suffit d'ajouter une ligne ici (+ sa route
@@ -12,7 +13,7 @@ export interface EntreeMenuAdmin {
   libelle: string;
   // Absent pour un groupe dépliant (voir `sousEntrees`) : pas de lien propre.
   lien?: string;
-  icone: string;
+  icone: IconeMenu;
   // Un tableau teste en OU (visible si au moins une des capacités est présente) —
   // ex. le menu "Partenaires" unique, dont les onglets ont chacun leur propre droit.
   capacite?: NomCapacite | NomCapacite[];
@@ -28,13 +29,13 @@ export interface EntreeMenuAdmin {
 export const ENTREES_ADMIN: EntreeMenuAdmin[] = [
   {
     libelle: 'Tableau de bord',
-    icone: '📊',
+    icone: 'tableau-de-bord',
     sousEntrees: [
-      { libelle: "Vue d'ensemble", lien: '/tableau-de-bord', icone: '📊', capacite: 'voir_stats' },
+      { libelle: "Vue d'ensemble", lien: '/tableau-de-bord', icone: 'vue-ensemble', capacite: 'voir_stats' },
       {
         libelle: "Statistiques d'usage",
         lien: '/administration/statistiques-usage',
-        icone: '📈',
+        icone: 'usage',
         capacite: 'voir_stats',
       },
     ],
@@ -43,14 +44,14 @@ export const ENTREES_ADMIN: EntreeMenuAdmin[] = [
     // Super-admin (toutes capacités à true côté backend) OU capacité gerer_commandes.
     libelle: 'Commandes',
     lien: '/administration/commandes',
-    icone: '🧾',
+    icone: 'commandes',
     capacite: 'gerer_commandes',
   },
   {
     // Super-admin (toutes capacités à true côté backend) OU capacité gerer_avis.
     libelle: 'Avis',
     lien: '/administration/avis',
-    icone: '⭐',
+    icone: 'avis',
     capacite: 'gerer_avis',
   },
   {
@@ -59,25 +60,25 @@ export const ENTREES_ADMIN: EntreeMenuAdmin[] = [
     // mode) : même liste et même espace établissement, filtrés par gabarit.
     libelle: 'Restaurants',
     lien: '/administration/restaurants',
-    icone: '🍽️',
+    icone: 'restaurants',
     capacite: 'gerer_restaurants',
   },
   {
     libelle: 'Commerces',
     lien: '/administration/commerces',
-    icone: '🏪',
+    icone: 'commerces',
     capacite: 'gerer_restaurants',
   },
   {
     // Mêmes capacités que le groupe "Locations" de la gestion des admins — regroupées ici aussi.
     libelle: 'Locations',
-    icone: '🏠',
+    icone: 'locations',
     sousEntrees: [
-      { libelle: 'Loueurs', lien: '/administration/locations', icone: '🏠', capacite: 'gerer_locations' },
+      { libelle: 'Loueurs', lien: '/administration/locations', icone: 'loueurs', capacite: 'gerer_locations' },
       {
         libelle: 'Demandes de location',
         lien: '/administration/demandes-location',
-        icone: '📅',
+        icone: 'demandes-location',
         capacite: 'gerer_reservations',
       },
     ],
@@ -85,32 +86,32 @@ export const ENTREES_ADMIN: EntreeMenuAdmin[] = [
   {
     libelle: "Demandes d'intervention",
     lien: '/administration/interventions',
-    icone: '🛠️',
+    icone: 'interventions',
     capacite: ['voir_interventions', 'gerer_interventions'],
   },
   {
     libelle: 'Publicités',
     lien: '/administration/publicites',
-    icone: '📣',
+    icone: 'publicites',
     capacite: 'voir_stats',
   },
   {
     libelle: 'Crédits de pub',
     lien: '/administration/credits-pub',
-    icone: '🎁',
+    icone: 'credits-pub',
     capacite: 'offrir_campagne',
   },
   {
     libelle: 'Faveur de plan',
     lien: '/administration/faveur-plan',
-    icone: '⭐',
+    icone: 'faveur-plan',
     capacite: 'accorder_faveur',
   },
   {
     // Super-admin (toutes capacités à true côté backend) OU capacité gerer_parametres.
     libelle: 'Catégories',
     lien: '/administration/categories',
-    icone: '🗂️',
+    icone: 'categories',
     capacite: 'gerer_parametres',
   },
   {
@@ -119,41 +120,41 @@ export const ENTREES_ADMIN: EntreeMenuAdmin[] = [
     // chaque onglet restant individuellement masqué sans son propre droit.
     libelle: 'Partenaires',
     lien: '/administration/partenaires-liste',
-    icone: '🏪',
+    icone: 'partenaires',
     capacite: ['voir_indicateurs', 'creer_partenaire', 'valider_devenir_partenaire'],
   },
   {
     libelle: 'Engagement clients',
     lien: '/administration/engagement-clients',
-    icone: '🧑‍🤝‍🧑',
+    icone: 'engagement-clients',
     capacite: 'voir_stats',
   },
   {
     libelle: 'Stats de connexion',
     lien: '/administration/stats-connexion',
-    icone: '🔌',
+    icone: 'stats-connexion',
     capacite: 'voir_stats',
   },
   {
     // Même capacité (lire_journal) pour les deux — regroupées pour alléger le menu.
     libelle: 'Audit',
-    icone: '📜',
+    icone: 'audit',
     sousEntrees: [
-      { libelle: "Journal d'audit", lien: '/administration/journal', icone: '📜', capacite: 'lire_journal' },
-      { libelle: 'Connexions admin', lien: '/administration/connexions-admin', icone: '🔐', capacite: 'lire_journal' },
+      { libelle: "Journal d'audit", lien: '/administration/journal', icone: 'journal', capacite: 'lire_journal' },
+      { libelle: 'Connexions admin', lien: '/administration/connexions-admin', icone: 'connexions-admin', capacite: 'lire_journal' },
     ],
   },
   {
     libelle: 'Paiements',
     lien: '/administration/paiements',
-    icone: '💳',
+    icone: 'paiements',
     capacite: 'voir_stats',
   },
   {
     // En bas du menu, juste avant Paramètres : visible pour tout admin connecté.
     libelle: 'Mon profil',
     lien: '/administration/mon-profil',
-    icone: '👤',
+    icone: 'mon-profil',
     toujoursVisible: true,
   },
   {
@@ -163,7 +164,7 @@ export const ENTREES_ADMIN: EntreeMenuAdmin[] = [
     // Tout en bas du menu.
     libelle: 'Paramètres',
     lien: '/administration/parametres',
-    icone: '⚙️',
+    icone: 'parametres',
     capacite: ['gerer_parametres', 'gerer_admins', 'gerer_geographie'],
   },
 ];

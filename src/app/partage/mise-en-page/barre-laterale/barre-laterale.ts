@@ -4,11 +4,13 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../noyau/auth/auth.service';
 import { PermissionsService } from '../../../noyau/permissions/permissions.service';
 import { ENTREES_ADMIN, EntreeMenuAdmin, entreeAccessible } from '../../../noyau/permissions/entrees-admin';
+import { ICONES_MENU, IconeMenu } from '../../../noyau/permissions/icones-menu';
 import { ProfilPartenaireContexteService } from '../../../noyau/partenaire/profil-partenaire-contexte.service';
 import { PermissionsAdmin } from '../../../modeles/permissions-admin.model';
 
 interface EntreeMenuPartenaire {
   libelle: string;
+  icone: IconeMenu;
   lien?: string;
 }
 
@@ -18,71 +20,71 @@ interface EntreeMenuPartenaire {
 // "Mes catégories"/"Mes produits" (voir ENTREES_PARTENAIRE_RESTAURATEUR) — même donnée, interface
 // restaurant dédiée (espace restaurant, voir fonctionnalites/restaurants/).
 const ENTREES_PARTENAIRE_STANDARD: EntreeMenuPartenaire[] = [
-  { libelle: 'Tableau de bord', lien: '/tableau-de-bord' },
-  { libelle: 'Mon profil', lien: '/mon-profil' },
-  { libelle: 'Mes catégories', lien: '/mes-categories' },
-  { libelle: 'Mes produits', lien: '/mes-produits' },
-  { libelle: 'Mes commandes', lien: '/mes-commandes' },
-  { libelle: 'Publicités', lien: '/publicites' },
+  { libelle: 'Tableau de bord', icone: 'tableau-de-bord', lien: '/tableau-de-bord' },
+  { libelle: 'Mon profil', icone: 'mon-profil', lien: '/mon-profil' },
+  { libelle: 'Mes catégories', icone: 'categories', lien: '/mes-categories' },
+  { libelle: 'Mes produits', icone: 'produits', lien: '/mes-produits' },
+  { libelle: 'Mes commandes', icone: 'commandes', lien: '/mes-commandes' },
+  { libelle: 'Publicités', icone: 'publicites', lien: '/publicites' },
 ];
 
 const ENTREES_PARTENAIRE_RESTAURATEUR: EntreeMenuPartenaire[] = [
-  { libelle: 'Tableau de bord', lien: '/tableau-de-bord' },
-  { libelle: 'Mon profil', lien: '/mon-profil' },
-  { libelle: 'Mon établissement', lien: '/mon-restaurant' },
-  { libelle: 'Ma carte', lien: '/ma-carte' },
-  { libelle: 'Mes menus', lien: '/mes-menus' },
-  { libelle: 'Mes commandes', lien: '/mes-commandes' },
-  { libelle: 'Publicités', lien: '/publicites' },
+  { libelle: 'Tableau de bord', icone: 'tableau-de-bord', lien: '/tableau-de-bord' },
+  { libelle: 'Mon profil', icone: 'mon-profil', lien: '/mon-profil' },
+  { libelle: 'Mon établissement', icone: 'etablissement', lien: '/mon-restaurant' },
+  { libelle: 'Ma carte', icone: 'carte', lien: '/ma-carte' },
+  { libelle: 'Mes menus', icone: 'menus', lien: '/mes-menus' },
+  { libelle: 'Mes commandes', icone: 'commandes', lien: '/mes-commandes' },
+  { libelle: 'Publicités', icone: 'publicites', lien: '/publicites' },
 ];
 
 // Grilleur (gabarit grillades) et fast-food (gabarit fast_food) : même espace établissement que
 // le restaurateur, carte (« Formats »/« Tailles »), mais sans "Mes menus" (menus_actifs: false).
 const ENTREES_PARTENAIRE_SANS_MENUS: EntreeMenuPartenaire[] = [
-  { libelle: 'Tableau de bord', lien: '/tableau-de-bord' },
-  { libelle: 'Mon profil', lien: '/mon-profil' },
-  { libelle: 'Mon établissement', lien: '/mon-restaurant' },
-  { libelle: 'Ma carte', lien: '/ma-carte' },
-  { libelle: 'Mes commandes', lien: '/mes-commandes' },
-  { libelle: 'Publicités', lien: '/publicites' },
+  { libelle: 'Tableau de bord', icone: 'tableau-de-bord', lien: '/tableau-de-bord' },
+  { libelle: 'Mon profil', icone: 'mon-profil', lien: '/mon-profil' },
+  { libelle: 'Mon établissement', icone: 'etablissement', lien: '/mon-restaurant' },
+  { libelle: 'Ma carte', icone: 'carte', lien: '/ma-carte' },
+  { libelle: 'Mes commandes', icone: 'commandes', lien: '/mes-commandes' },
+  { libelle: 'Publicités', icone: 'publicites', lien: '/publicites' },
 ];
 
 // Boulangerie, pharmacie, mode, librairie : même espace établissement, sans menus (son onglet
 // catalogue porte les libellés du gabarit) ; « Mes catégories » / « Mes produits » (catalogue
 // général) restent dans le menu.
 const ENTREES_PARTENAIRE_ETABLISSEMENT: EntreeMenuPartenaire[] = [
-  { libelle: 'Tableau de bord', lien: '/tableau-de-bord' },
-  { libelle: 'Mon profil', lien: '/mon-profil' },
-  { libelle: 'Mon établissement', lien: '/mon-restaurant' },
-  { libelle: 'Mes catégories', lien: '/mes-categories' },
-  { libelle: 'Mes produits', lien: '/mes-produits' },
-  { libelle: 'Mes commandes', lien: '/mes-commandes' },
-  { libelle: 'Publicités', lien: '/publicites' },
+  { libelle: 'Tableau de bord', icone: 'tableau-de-bord', lien: '/tableau-de-bord' },
+  { libelle: 'Mon profil', icone: 'mon-profil', lien: '/mon-profil' },
+  { libelle: 'Mon établissement', icone: 'etablissement', lien: '/mon-restaurant' },
+  { libelle: 'Mes catégories', icone: 'categories', lien: '/mes-categories' },
+  { libelle: 'Mes produits', icone: 'produits', lien: '/mes-produits' },
+  { libelle: 'Mes commandes', icone: 'commandes', lien: '/mes-commandes' },
+  { libelle: 'Publicités', icone: 'publicites', lien: '/publicites' },
 ];
 
 const ENTREES_PARTENAIRE_LOUEUR: EntreeMenuPartenaire[] = [
-  { libelle: 'Tableau de bord', lien: '/tableau-de-bord' },
-  { libelle: 'Mon profil', lien: '/mon-profil' },
-  { libelle: 'Mes logements', lien: '/mes-logements' },
-  { libelle: 'Mes demandes', lien: '/mes-demandes' },
-  { libelle: 'Publicités', lien: '/publicites' },
+  { libelle: 'Tableau de bord', icone: 'tableau-de-bord', lien: '/tableau-de-bord' },
+  { libelle: 'Mon profil', icone: 'mon-profil', lien: '/mon-profil' },
+  { libelle: 'Mes logements', icone: 'logements', lien: '/mes-logements' },
+  { libelle: 'Mes demandes', icone: 'demandes', lien: '/mes-demandes' },
+  { libelle: 'Publicités', icone: 'publicites', lien: '/publicites' },
 ];
 
 const ENTREES_PARTENAIRE_LOUEUR_VOITURE: EntreeMenuPartenaire[] = [
-  { libelle: 'Tableau de bord', lien: '/tableau-de-bord' },
-  { libelle: 'Mon profil', lien: '/mon-profil' },
-  { libelle: 'Mes véhicules', lien: '/mes-vehicules' },
-  { libelle: 'Mes demandes', lien: '/mes-demandes' },
-  { libelle: 'Publicités', lien: '/publicites' },
+  { libelle: 'Tableau de bord', icone: 'tableau-de-bord', lien: '/tableau-de-bord' },
+  { libelle: 'Mon profil', icone: 'mon-profil', lien: '/mon-profil' },
+  { libelle: 'Mes véhicules', icone: 'vehicules', lien: '/mes-vehicules' },
+  { libelle: 'Mes demandes', icone: 'demandes', lien: '/mes-demandes' },
+  { libelle: 'Publicités', icone: 'publicites', lien: '/publicites' },
 ];
 
 const ENTREES_PARTENAIRE_HOTELIER: EntreeMenuPartenaire[] = [
-  { libelle: 'Tableau de bord', lien: '/tableau-de-bord' },
-  { libelle: 'Mon profil', lien: '/mon-profil' },
-  { libelle: 'Mon établissement', lien: '/mon-etablissement' },
-  { libelle: 'Mes hébergements', lien: '/mes-hebergements' },
-  { libelle: 'Mes demandes', lien: '/mes-demandes' },
-  { libelle: 'Publicités', lien: '/publicites' },
+  { libelle: 'Tableau de bord', icone: 'tableau-de-bord', lien: '/tableau-de-bord' },
+  { libelle: 'Mon profil', icone: 'mon-profil', lien: '/mon-profil' },
+  { libelle: 'Mon établissement', icone: 'etablissement', lien: '/mon-etablissement' },
+  { libelle: 'Mes hébergements', icone: 'hebergements', lien: '/mes-hebergements' },
+  { libelle: 'Mes demandes', icone: 'demandes', lien: '/mes-demandes' },
+  { libelle: 'Publicités', icone: 'publicites', lien: '/publicites' },
 ];
 
 /**
@@ -103,6 +105,9 @@ export class BarreLaterale {
   private readonly permissionsService = inject(PermissionsService);
   private readonly profilPartenaireContexte = inject(ProfilPartenaireContexteService);
   private readonly router = inject(Router);
+
+  /** Tracés SVG des icônes, par nom. */
+  readonly traces = ICONES_MENU;
 
   readonly estAdmin = computed(() => this.authService.role() === 'admin');
 

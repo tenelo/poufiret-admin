@@ -8,18 +8,21 @@
               type="button"
               class="entete-groupe"
               [class.actif]="estGroupeActif(entree)"
+              [attr.aria-expanded]="estGroupeDeplie(entree)"
               (click)="basculerGroupe(entree)"
             >
-              <span class="icone">{{ entree.icone }}</span>
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="traces[entree.icone]" /></svg>
               {{ entree.libelle }}
-              <span class="chevron" [class.chevron-deplie]="estGroupeDeplie(entree)">›</span>
+              <svg class="chevron" [class.chevron-deplie]="estGroupeDeplie(entree)" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
             </button>
             @if (estGroupeDeplie(entree)) {
               <ul class="sous-menu">
                 @for (sousEntree of entree.sousEntrees; track sousEntree.lien) {
                   <li>
                     <a [routerLink]="sousEntree.lien" routerLinkActive="actif">
-                      <span class="icone">{{ sousEntree.icone }}</span>
+                      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="traces[sousEntree.icone]" /></svg>
                       {{ sousEntree.libelle }}
                     </a>
                   </li>
@@ -30,7 +33,7 @@
         } @else {
           <li>
             <a [routerLink]="entree.lien" routerLinkActive="actif">
-              <span class="icone">{{ entree.icone }}</span>
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="traces[entree.icone]" /></svg>
               {{ entree.libelle }}
             </a>
           </li>
@@ -42,9 +45,15 @@
       @for (entree of entreesPartenaire(); track entree.libelle) {
         <li>
           @if (entree.lien) {
-            <a [routerLink]="entree.lien" routerLinkActive="actif">{{ entree.libelle }}</a>
+            <a [routerLink]="entree.lien" routerLinkActive="actif">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="traces[entree.icone]" /></svg>
+              {{ entree.libelle }}
+            </a>
           } @else {
-            <span class="placeholder">{{ entree.libelle }} <em>(à venir)</em></span>
+            <span class="placeholder">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="traces[entree.icone]" /></svg>
+              {{ entree.libelle }} <em>(à venir)</em>
+            </span>
           }
         </li>
       }

@@ -3,6 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 
+import { ENTREES_ADMIN } from '../../../noyau/permissions/entrees-admin';
 import { BarreLaterale } from './barre-laterale';
 
 describe('BarreLaterale', () => {
@@ -23,5 +24,10 @@ describe('BarreLaterale', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('donne une icône différente à chaque entrée du menu admin', () => {
+    const icones = ENTREES_ADMIN.flatMap((e) => [e, ...(e.sousEntrees ?? [])]).map((e) => e.icone);
+    expect(new Set(icones).size).toBe(icones.length);
   });
 });

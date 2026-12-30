@@ -50,18 +50,18 @@
     color: #4b5563;
 
     .role {
-      background: #eef2ff;
-      color: #4338ca;
+      background: #e6eef6;
+      color: #012b55;
       padding: 0.15rem 0.5rem;
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 600;
     }
 
-    // Se démarque du badge admin classique : fond plein vert Poufiret plutôt
-    // que la teinte pastel indigo utilisée pour les autres rôles.
+    // Se démarque du badge admin classique : fond plein vert TCHILMIN plutôt
+    // que la teinte pastel bleue utilisée pour les autres rôles.
     .role-superadmin {
-      background: #1b5e20;
+      background: #1f7f12;
       color: #ffffff;
     }
 
@@ -98,8 +98,9 @@
   }
 }
 
-// Très petit écran : on garde rôle + déconnexion, on masque le nom pour éviter le débordement.
+// Très petit écran : on garde rôle + déconnexion, on masque les noms pour éviter le débordement.
 @media (max-width: 575.98px) {
+  .en-tete .nom-app,
   .en-tete .zone-utilisateur .telephone {
     display: none;
   }

@@ -1,14 +1,14 @@
 // ===== COULEURS DE LA PAGE : modifiez les valeurs ci-dessous (tout le reste en découle) =====
 .page-connexion {
-  --fond-page-debut: #050b1f; // fond de page : haut gauche
-  --fond-page-milieu: #0a1330; // fond de page : milieu
-  --fond-page-fin: #101d4a; // fond de page : bas droite
+  --fond-page-debut: #001d3b; // fond de page : haut gauche
+  --fond-page-milieu: #012b55; // fond de page : milieu
+  --fond-page-fin: #013a70; // fond de page : bas droite
   --halo-1: rgba(59, 130, 246, 0.28); // halo lumineux haut gauche
-  --halo-2: rgba(56, 189, 248, 0.16); // halo lumineux bas droite
+  --halo-2: rgba(47, 158, 27, 0.18); // halo lumineux bas droite
   --cadre-debut: #ffffff; // cadre (carte) : haut
   --cadre-fin: #ffffff; // cadre (carte) : bas
   --cadre-bordure: transparent; // fine bordure du cadre
-  --cadre-titre: #1a1a1a; // titre « Poufiret »
+  --cadre-titre: #012b55; // titre « TCHILMIN »
   --cadre-sous-titre: #6b7280; // sous-titre
   --cadre-libelle: #374151; // libellés « Téléphone », « Code PIN »
   --champ-fond: #ffffff; // zones de saisie : fond
@@ -16,9 +16,9 @@
   --champ-bordure: #d1d5db; // zones de saisie : bordure
   --champ-texte: #1a1a1a; // zones de saisie : texte saisi
   --champ-placeholder: #9ca3af; // zones de saisie : texte d'exemple
-  --champ-focus-halo: rgba(79, 70, 229, 0.18); // zones de saisie : halo au focus
-  --bouton-debut: #4f46e5; // bouton « Se connecter » : début du dégradé
-  --bouton-fin: #4338ca; // bouton « Se connecter » : fin du dégradé
+  --champ-focus-halo: rgba(1, 43, 85, 0.18); // zones de saisie : halo au focus
+  --bouton-debut: #014a8f; // bouton « Se connecter » : début du dégradé
+  --bouton-fin: #012b55; // bouton « Se connecter » : fin du dégradé
   --bouton-texte: #ffffff; // bouton « Se connecter » : texte
 
   position: relative;
@@ -191,7 +191,7 @@
     margin-top: 1.25rem;
     padding: 0.8rem;
     background: linear-gradient(135deg, var(--bouton-debut), var(--bouton-fin));
-    box-shadow: 0 8px 16px -6px rgba(79, 70, 229, 0.55);
+    box-shadow: 0 8px 16px -6px rgba(1, 43, 85, 0.55);
     color: var(--bouton-texte);
     border: none;
     border-radius: 10px;
@@ -209,7 +209,7 @@
 
     &:not(:disabled):hover {
       transform: translateY(-1px);
-      box-shadow: 0 12px 20px -6px rgba(79, 70, 229, 0.6);
+      box-shadow: 0 12px 20px -6px rgba(1, 43, 85, 0.6);
     }
   }
 }

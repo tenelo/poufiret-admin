@@ -10,25 +10,46 @@
 
 .zone-barre-laterale {
   display: flex;
-  flex: 0 0 220px;
+  flex: 0 0 260px;
   flex-direction: column;
   min-height: 0;
-  // Même fond que la page de connexion : dégradé bleu nuit + halos bleutés dans les coins.
-  background:
-    radial-gradient(circle 320px at 0% 0%, rgba(59, 130, 246, 0.28), transparent 70%),
-    radial-gradient(circle 360px at 100% 100%, rgba(56, 189, 248, 0.16), transparent 70%),
-    linear-gradient(160deg, #050b1f 0%, #0a1330 50%, #101d4a 100%);
+  // Bleu marine du logo TCHILMIN, légèrement assombri vers le bas (comme la page de connexion).
+  background: linear-gradient(180deg, #012b55 0%, #001d3b 100%);
 }
 
 .marque {
   flex: none;
   display: flex;
   align-items: center;
+  gap: 0.7rem;
   height: 56px;
-  padding: 0 1.25rem;
-  font-weight: 700;
+  padding: 0 1.15rem;
   color: #ffffff;
-  border-bottom: 1px solid rgba(147, 197, 253, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+  // Fond blanc : l'anneau bleu du logo se confondrait avec la barre.
+  img {
+    padding: 2px;
+    background: #ffffff;
+    border-radius: 50%;
+  }
+}
+
+.marque-texte {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+
+  strong {
+    font-size: 0.98rem;
+    letter-spacing: 0.04em;
+  }
+
+  small {
+    color: #a9bdd2;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
 }
 
 // Seule cette zone défile : le fond sombre couvre donc toujours toute la hauteur visible.
@@ -36,7 +57,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  scrollbar-color: #2f427f transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
   scrollbar-width: thin;
 }
 
